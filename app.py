@@ -184,13 +184,15 @@ async def predict(file: UploadFile = File(...)):
     # -----------------------------------------------------
 
     try:
-        yolo_results = cow_model.predict(
-        source=img,
-        conf=COW_DETECTION_CONFIDENCE,
-        verbose=False,
-        imgsz=160,
-        device="cpu",
-        )
+        yolo_start = time.perf_counter()
+
+yolo_results = cow_model.predict(
+    source=img,
+    conf=COW_DETECTION_CONFIDENCE,
+    verbose=False,
+    imgsz=160,
+    device="cpu",
+)
         print("YOLO detection time:", round(time.perf_counter() - yolo_start, 2), "seconds")
 
         cow_found = False
