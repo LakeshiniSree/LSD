@@ -231,7 +231,10 @@ async def predict(file: UploadFile = File(...)):
     # -----------------------------------------------------
 
     try:
-        resized_img = img.resize(IMAGE_SIZE)
+        resized_img = img.resize(
+    IMAGE_SIZE,
+    Image.Resampling.LANCZOS
+)
 
         img_array = np.asarray(
             resized_img,
